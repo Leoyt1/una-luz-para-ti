@@ -1,0 +1,298 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Calendario de Adviento | UNA LUZ PARA TI</title>
+    <link rel="stylesheet" href="{% static 'principal/css/calendario.css' %}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #102b3b;
+            color: #fff;
+            font-family: Georgia, serif;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        header {
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #f5d99b;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            color: #e8d8c0;
+            font-size: 1rem;
+        }
+
+        .navegacion {
+            margin-bottom: 25px;
+        }
+
+        .navegacion a {
+            display: inline-block;
+            color: #fff;
+            text-decoration: none;
+            background: #8b2635;
+            padding: 12px 20px;
+            border-radius: 25px;
+        }
+
+        .calendario-contenedor {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Calendario de Adviento 2026</h1>
+        <p class="subtitulo">
+            25 días, 25 pequeñas sorpresas
+        </p>
+    </header>
+
+    <nav class="navegacion">
+        <a href="{% url 'inicio' %}">
+            Volver a la lámpara
+        </a>
+    </nav>
+
+    
+    <main class="calendario-contenedor">
+
+        <div class="casita">
+
+            <div class="techo"></div>
+
+            <div class="cinta">
+                Calendario de Adviento 2026
+            </div>
+
+            <div class="paredes">
+                <div class="ventanas" id="ventanas">
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+
+<!-- TARJETA DE LA SORPRESA -->
+<div class="modal-sorpresa" id="modalSorpresa">
+
+    <div class="contenido-sorpresa">
+
+        <button class="cerrar-sorpresa"
+                id="cerrarSorpresa"
+                type="button">
+            ×
+        </button>
+
+        <div class="adorno-sorpresa">🎄</div>
+
+        <h2 id="tituloSorpresa">
+            Una sorpresa para ti
+        </h2>
+
+        <div class="separador-sorpresa">✦ ✦ ✦</div>
+
+        <p id="mensajeSorpresa">Aquí aparecerá tu sorpresa.</p>
+
+        
+        <div id="reproductorSorpresa" class="reproductor-sorpresa" hidden>
+
+            
+        <div class="vinilo-calendario" id="viniloCalendario">
+            <div class="vinilo-centro">
+                <img
+                    id="portadaVinilo"
+                    src=""
+                    alt="Portada de la canción"
+                >
+                <span id="notaVinilo">♫</span>
+            </div>
+        </div>
+
+
+            <audio id="audioSorpresa" controls preload="none">
+                Tu navegador no admite la reproducción de audio.
+            </audio>
+
+        </div>
+
+
+        <button class="boton-cerrar" id="botonCerrar" type="button">
+            Volver a la casita
+        </button>
+
+    </div>
+
+</div>
+
+
+
+
+<script>
+
+const contenedor = document.getElementById("ventanas");
+const diaActual = Number("{{ dia_actual }}");
+
+const modal = document.getElementById("modalSorpresa");
+const titulo = document.getElementById("tituloSorpresa");
+const mensaje = document.getElementById("mensajeSorpresa");
+
+const reproductor = document.getElementById("reproductorSorpresa");
+const audio = document.getElementById("audioSorpresa");
+const vinilo = document.getElementById("viniloCalendario");
+
+const portada = document.getElementById("portadaVinilo");
+const notaVinilo = document.getElementById("notaVinilo");
+
+audio.addEventListener("play", () => {
+    vinilo.classList.add("reproduciendo");
+});
+
+audio.addEventListener("pause", () => {
+    vinilo.classList.remove("reproduciendo");
+});
+
+audio.addEventListener("ended", () => {
+    vinilo.classList.remove("reproduciendo");
+});
+
+const urlBase = "{% url 'detalle_sorpresa' 999 %}";
+
+// Crear las 25 ventanas
+for (let dia = 1; dia <= 25; dia++) {
+    const ventana = document.createElement("button");
+
+    ventana.type = "button";
+    ventana.classList.add("ventana");
+
+    if (dia <= diaActual) {
+        ventana.classList.add("desbloqueada");
+        ventana.textContent = dia;
+        ventana.addEventListener("click", () => abrirSorpresa(dia));
+    } else {
+        ventana.classList.add("bloqueada");
+        ventana.textContent = "🔒";
+        ventana.disabled = true;
+        ventana.title = `Día ${dia}: todavía no disponible`;
+    }
+
+    contenedor.appendChild(ventana);
+}
+
+// Consultar la sorpresa en Django
+async function abrirSorpresa(dia) {
+    audio.pause();
+    vinilo.classList.remove("reproduciendo");
+    titulo.textContent = "Cargando sorpresa...";
+    mensaje.textContent = "";
+
+    modal.classList.add("visible");
+
+    try {
+        const url = urlBase.replace("999", String(dia));
+        const respuesta = await fetch(url);
+        const datos = await respuesta.json();
+
+        if (!respuesta.ok) {
+            titulo.textContent = "¡Un momento!";
+            mensaje.textContent = datos.error || "No se pudo cargar la sorpresa.";
+            return;
+        }
+
+        
+        titulo.textContent = datos.titulo;
+        mensaje.textContent = datos.contenido;
+
+        // Mostrar el reproductor para los días musicales
+        
+        if (datos.tipo === "cancion" && datos.audio) {
+            reproductor.hidden = false;
+
+            audio.src = "{% get_static_prefix %}" + datos.audio;
+            audio.load();
+
+            if (datos.portada) {
+                portada.src = "{% get_static_prefix %}" + datos.portada;
+                portada.classList.add("visible");
+                notaVinilo.classList.add("oculta");
+            } else {
+                portada.removeAttribute("src");
+                portada.classList.remove("visible");
+                notaVinilo.classList.remove("oculta");
+            }
+
+        } else {
+            reproductor.hidden = true;
+
+            audio.pause();
+            audio.removeAttribute("src");
+            audio.load();
+
+            portada.removeAttribute("src");
+            portada.classList.remove("visible");
+            notaVinilo.classList.remove("oculta");
+
+            vinilo.classList.remove("reproduciendo");
+        }
+
+
+
+    } catch (error) {
+        titulo.textContent = "Algo salió mal";
+        mensaje.textContent = "No se pudo cargar la sorpresa. Inténtalo nuevamente.";
+    }
+}
+
+// Cerrar la tarjeta
+function cerrarSorpresa() {
+    modal.classList.remove("visible");
+}
+
+document.getElementById("cerrarSorpresa")
+    .addEventListener("click", cerrarSorpresa);
+
+document.getElementById("botonCerrar")
+    .addEventListener("click", cerrarSorpresa);
+
+modal.addEventListener("click", (evento) => {
+    if (evento.target === modal) {
+        cerrarSorpresa();
+    }
+});
+
+</script>
+
+
+
+
+</body>
+</html>

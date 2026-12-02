@@ -480,6 +480,33 @@
             padding: 10px;
         }
     }
+
+    /* BOTÓN DEL CALENDARIO DE ADVIENTO */
+
+.boton-calendario {
+    display: inline-block;
+    margin: -40px auto 35px;
+    padding: 12px 24px;
+
+    background: linear-gradient(135deg, #a52a3a, #751d32);
+    color: #fff2d5;
+
+    text-decoration: none;
+    font-size: 15px;
+    border-radius: 30px;
+
+    border: 1px solid rgba(255, 220, 160, 0.4);
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+
+    transition: all 0.3s ease;
+}
+
+.boton-calendario:hover {
+    background: linear-gradient(135deg, #c13b4d, #92263e);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(165, 42, 58, 0.35);
+}
     </style>
 </head>
 
@@ -492,6 +519,10 @@
     <p class="instruccion" id="instruccion">
         Enciende la luz. ♡
     </p>
+
+    <a href="{% url 'calendario' %}" class="boton-calendario">
+        🎄 Calendario de Adviento 2026
+    </a>
 
     <div class="escena">
 

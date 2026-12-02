@@ -1,0 +1,737 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background:
+        radial-gradient(circle at 20% 20%, #ffffff33 2px, transparent 3px),
+        radial-gradient(circle at 80% 40%, #ffffff44 2px, transparent 3px),
+        linear-gradient(180deg, #17495a, #102b3b);
+    background-size: 80px 80px, 110px 110px, 100% 100%;
+}
+
+.calendario-contenedor {
+    width: 100%;
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 20px 12px;
+}
+
+.casita {
+    position: relative;
+    width: 100%;
+    padding-top: 125px;
+    margin: 0 auto;
+}
+
+.techo {
+    position: absolute;
+    top: 0;
+    left: 5%;
+    width: 90%;
+    height: 180px;
+    background: #9b5736;
+    border: 12px solid #fff0d9;
+    border-radius: 55px 55px 15px 15px;
+    transform: perspective(300px) rotateX(8deg);
+    box-shadow: 0 8px 0 #d8b99a;
+    z-index: 2;
+}
+
+.techo::before {
+    content: "";
+    position: absolute;
+    top: -22px;
+    left: -15px;
+    right: -15px;
+    height: 35px;
+    background: #fff8e9;
+    border-radius: 50%;
+    box-shadow: 0 8px 0 #e8d4bb;
+}
+
+.cinta {
+    position: absolute;
+    z-index: 4;
+    top: 15px;
+    left: 15%;
+    width: 70%;
+    padding: 12px 5px;
+    background: #a52d3d;
+    color: #ffe4aa;
+    font-size: clamp(15px, 4vw, 23px);
+    font-family: Georgia, serif;
+    box-shadow: 0 5px 10px #0004;
+}
+
+.paredes {
+    position: relative;
+    z-index: 3;
+    width: 82%;
+    margin: 0 auto;
+    padding: 85px 12px 25px;
+    background: linear-gradient(90deg, #a65b37, #d18a58, #a65b37);
+    border: 8px solid #f5dfc2;
+    border-radius: 12px;
+    box-shadow: 0 12px 20px #0005;
+}
+
+.ventanas {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.ventana {
+    position: relative;
+    aspect-ratio: 1;
+    border: 3px solid #f8dfc5;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #c8a7b4, #92717f);
+    color: white;
+    font-size: clamp(14px, 3vw, 20px);
+    font-weight: bold;
+    box-shadow: 0 4px 5px #542b24;
+    cursor: pointer;
+}
+
+.ventana::after {
+    content: "🔒";
+    display: block;
+    font-size: clamp(13px, 3vw, 19px);
+    margin-top: 3px;
+}
+
+.ventana:hover {
+    transform: translateY(-3px);
+}
+
+@media (max-width: 480px) {
+    .calendario-contenedor {
+        padding: 10px 2px;
+    }
+
+    .casita {
+        padding-top: 110px;
+    }
+
+    .techo {
+        height: 150px;
+    }
+
+    .paredes {
+        width: 88%;
+        padding: 65px 8px 18px;
+    }
+
+    .ventanas {
+        gap: 6px;
+    }
+}
+
+
+/* =================================
+   DECORACIÓN NAVIDEÑA DE LA CASITA
+================================= */
+
+/* Techo con detalles de glaseado */
+.techo {
+    background: linear-gradient(
+        135deg,
+        #a85d39,
+        #874329,
+        #b96b43
+    );
+
+    border-color: #fff3dc;
+}
+
+/* Guirnalda de luces */
+.techo::after {
+    content: "🔴 🟡 🟢 🔴 🟡 🟢";
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: 12px;
+
+    font-size: clamp(15px, 3vw, 23px);
+    text-align: center;
+
+    filter: drop-shadow(0 0 5px #ffe59a);
+    animation: luces 1.5s infinite alternate;
+}
+
+@keyframes luces {
+    from {
+        opacity: 0.65;
+    }
+
+    to {
+        opacity: 1;
+        filter: drop-shadow(0 0 12px #ffe59a);
+    }
+}
+
+/* Cinta navideña */
+.cinta {
+    background: linear-gradient(
+        90deg,
+        #8d1f32,
+        #bd3548,
+        #8d1f32
+    );
+
+    border-top: 2px solid #e9b86e;
+    border-bottom: 2px solid #e9b86e;
+}
+
+/* Paredes decoradas */
+.paredes {
+    background: linear-gradient(
+        90deg,
+        #a95732,
+        #d58b57,
+        #b96b40
+    );
+
+    border-color: #ffe5c4;
+}
+
+/* =================================
+   VENTANAS Y REGALOS
+================================= */
+
+.ventana {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    color: #fff;
+    font-size: clamp(14px, 3vw, 20px);
+
+    background: linear-gradient(
+        145deg,
+        #c69cab,
+        #94717f
+    );
+
+    border: 3px solid #ffe5c7;
+    border-radius: 10px;
+
+    box-shadow:
+        0 4px 0 #70412f,
+        0 7px 10px #542b2480;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+/* Regalos */
+.ventana:nth-child(3n+1) {
+    background: linear-gradient(
+        145deg,
+        #bd4650,
+        #842c3b
+    );
+}
+
+/* Ventanas de madera */
+.ventana:nth-child(3n+2) {
+    background: linear-gradient(
+        145deg,
+        #b9824f,
+        #80502f
+    );
+}
+
+/* Adornos navideños */
+.ventana:nth-child(3n) {
+    background: linear-gradient(
+        145deg,
+        #478d70,
+        #245b49
+    );
+}
+
+/* Iconos decorativos */
+.ventana::after {
+    font-size: clamp(17px, 3vw, 23px);
+    margin: 0;
+}
+
+/* Regalos */
+.ventana:nth-child(3n+1)::after {
+    content: "🎁";
+}
+
+/* Ventanas */
+.ventana:nth-child(3n+2)::after {
+    content: "🪟";
+}
+
+/* Adornos */
+.ventana:nth-child(3n)::after {
+    content: "🔔";
+}
+
+/* Efecto al pasar el cursor */
+.ventana:hover {
+    transform: translateY(-5px) scale(1.04);
+
+    box-shadow:
+        0 7px 0 #70412f,
+        0 12px 18px #0005;
+}
+
+/* Pequeños detalles de nieve */
+.casita {
+    filter: drop-shadow(0 10px 15px #0003);
+}
+
+/* Adaptación a teléfonos */
+@media (max-width: 480px) {
+    .techo::after {
+        bottom: 8px;
+    }
+
+    .ventana {
+        border-width: 2px;
+        border-radius: 7px;
+    }
+}
+
+/* =================================
+   NIEVE ANIMADA
+================================= */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    top: -20px;
+    left: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fff;
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* Primera capa: copos pequeños */
+body::before {
+    box-shadow:
+        10vw 10vh #fff,
+        20vw 35vh #fff,
+        35vw 15vh #fff,
+        50vw 50vh #fff,
+        65vw 20vh #fff,
+        80vw 40vh #fff,
+        95vw 15vh #fff,
+        15vw 75vh #fff,
+        30vw 90vh #fff,
+        45vw 70vh #fff,
+        60vw 85vh #fff,
+        75vw 65vh #fff,
+        90vw 90vh #fff,
+        5vw 55vh #fff,
+        40vw 30vh #fff,
+        85vw 5vh #fff;
+
+    animation: caer-nieve 12s linear infinite;
+}
+
+/* Segunda capa: copos grandes */
+body::after {
+    width: 6px;
+    height: 6px;
+    opacity: 0.7;
+
+    box-shadow:
+        15vw 20vh #fff,
+        40vw 5vh #fff,
+        70vw 30vh #fff,
+        90vw 55vh #fff,
+        25vw 60vh #fff,
+        55vw 80vh #fff,
+        80vw 90vh #fff,
+        5vw 95vh #fff;
+
+    animation: caer-nieve 20s linear infinite;
+}
+
+@keyframes caer-nieve {
+    from {
+        transform: translateY(-20px);
+    }
+
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* Evitar problemas de movimiento */
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none;
+    }
+}
+
+
+/* Ventanas bloqueadas */
+.ventana.bloqueada {
+    cursor: not-allowed;
+    filter: brightness(0.75);
+    opacity: 0.85;
+}
+
+/* Ventanas desbloqueadas */
+.ventana.desbloqueada {
+    cursor: pointer;
+    border-color: #ffe4a6;
+
+    box-shadow:
+        0 0 8px #ffd978,
+        0 4px 0 #70412f,
+        0 7px 12px #0005;
+}
+
+/* Efecto de ventana disponible */
+.ventana.desbloqueada:hover {
+    filter: brightness(1.2);
+    transform: translateY(-5px) scale(1.05);
+}
+
+.ventana.bloqueada {
+    filter: none;
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.ventana.bloqueada::after {
+    filter: grayscale(0.35);
+}
+
+.ventana:disabled {
+    color: #fff;
+}
+
+
+/* ==============================
+   MODAL DE SORPRESAS
+============================== */
+
+.modal-sorpresa {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    background: rgba(5, 15, 25, 0.82);
+    backdrop-filter: blur(6px);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.modal-sorpresa.visible {
+    display: flex;
+    animation: aparecer 0.35s ease;
+}
+
+.contenido-sorpresa {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+
+    padding: 40px 25px 30px;
+
+    background: linear-gradient(
+        145deg,
+        #fff5df,
+        #f2d7b5
+    );
+
+    color: #693d32;
+    border: 7px solid #b77a48;
+    border-radius: 22px;
+
+    box-shadow: 0 15px 50px #0008;
+
+    animation: crecer 0.4s ease;
+}
+
+.adorno-sorpresa {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.contenido-sorpresa h2 {
+    color: #92283c;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.separador-sorpresa {
+    color: #b77a48;
+    margin: 15px 0;
+}
+
+.contenido-sorpresa p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.cerrar-sorpresa {
+    position: absolute;
+    top: 8px;
+    right: 14px;
+
+    background: none;
+    border: none;
+
+    color: #92283c;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.boton-cerrar {
+    margin-top: 25px;
+    padding: 12px 22px;
+
+    background: #92283c;
+    color: white;
+
+    border: none;
+    border-radius: 25px;
+
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.boton-cerrar:hover {
+    background: #b6384e;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes crecer {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.reproductor-sorpresa {
+    width: 100%;
+    margin-top: 22px;
+    text-align: center;
+}
+
+.reproductor-sorpresa audio {
+    width: 100%;
+    max-width: 350px;
+    margin-top: 12px;
+}
+
+.nota-musical {
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+
+.reproductor-sorpresa {
+    width: 100%;
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.reproductor-sorpresa[hidden] {
+    display: none;
+}
+
+.vinilo-calendario {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background:
+        repeating-radial-gradient(
+            circle,
+            #171717 0px,
+            #252525 3px,
+            #101010 5px,
+            #292929 7px
+        );
+    border: 5px solid #080808;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    animation: girarVinilo 3s linear infinite;
+    animation-play-state: paused;
+}
+
+.vinilo-centro {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f8d98b, #b87935);
+    border: 4px solid #e8c17c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #542d19;
+    font-size: 30px;
+    position: relative;
+}
+
+.vinilo-centro::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: #171717;
+    border-radius: 50%;
+}
+
+.vinilo-calendario.reproduciendo {
+    animation-play-state: running;
+}
+
+@keyframes girarVinilo {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.reproductor-sorpresa audio {
+    width: 100%;
+    max-width: 350px;
+}
+
+
+/* Disco de vinilo del calendario */
+
+.reproductor-sorpresa {
+    width: 100%;
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.reproductor-sorpresa[hidden] {
+    display: none;
+}
+
+.vinilo-calendario {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background:
+        repeating-radial-gradient(
+            circle,
+            #171717 0px,
+            #252525 3px,
+            #101010 5px,
+            #292929 7px
+        );
+    border: 5px solid #080808;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+
+    animation: girarVinilo 3s linear infinite;
+    animation-play-state: paused;
+}
+
+.vinilo-centro {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f8d98b, #b87935);
+    border: 4px solid #e8c17c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #542d19;
+    font-size: 30px;
+    position: relative;
+}
+
+.vinilo-centro::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: #171717;
+    border-radius: 50%;
+}
+
+.vinilo-calendario.reproduciendo {
+    animation-play-state: running;
+}
+
+@keyframes girarVinilo {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.reproductor-sorpresa audio {
+    width: 100%;
+    max-width: 350px;
+}
+
+
+.vinilo-centro {
+    overflow: hidden;
+}
+
+.vinilo-centro img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: none;
+}
+
+.vinilo-centro img.visible {
+    display: block;
+}
+
+.vinilo-centro span {
+    position: absolute;
+    z-index: 1;
+}
+
+.vinilo-centro span.oculta {
+    display: none;
+}
