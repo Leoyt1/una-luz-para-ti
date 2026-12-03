@@ -13,11 +13,24 @@ SORPRESAS = {
     },
 }
 
+MENSAJES = {
+    2: "Una canción especial para acompañar tu día.",
+
+    3: (
+        "Eres mi persona favorita porque eres especial para mi.\n\n"
+        "Senti que ya te conocia porque un minuto fue suficiente "
+        "y ya sentia quererte.\n\n"
+        "Me encanta que seas tan ocurrente de repente, pero siempre "
+        "estas presente aunque no pueda verte.\n\n"
+        "Eres mi persona favorita <3"
+    ),
+}
+
 for dia in range(2, 26):
     SORPRESAS[dia] = {
         "tipo": "cancion",
         "titulo": f"Una canción para el día {dia} 🎵",
-        "contenido": "Una canción especial para acompañar tu día.",
+        "contenido": MENSAJES.get(dia, ""),
         "audio": f"principal/audio/calendario/dia{dia:02d}.mp3",
         "portada": f"principal/img/portadas_calendario/dia{dia:02d}.jpg",
     }

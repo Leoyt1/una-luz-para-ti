@@ -10,7 +10,7 @@ def obtener_dia_actual():
     hoy = timezone.localdate()
 
     if hoy.year == 2026 and hoy.month == 12:
-        return 2  # SOLO PARA PRUEBAS LOCALES
+        return min(hoy.day, 25)
 
     return 0
 
