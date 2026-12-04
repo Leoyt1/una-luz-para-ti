@@ -24,6 +24,12 @@ MENSAJES = {
         "estas presente aunque no pueda verte.\n\n"
         "Eres mi persona favorita <3"
     ),
+
+    4: (
+        "Yo quiero aprender a quererte.\n\n"
+        "Crear una vida con mas sumas que restas.\n\n"
+        "Pero si me dejas, no habra preguntas, solo RESPUESTAS <3"
+    ),
 }
 
 for dia in range(2, 26):
