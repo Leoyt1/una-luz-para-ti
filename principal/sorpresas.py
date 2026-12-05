@@ -30,6 +30,11 @@ MENSAJES = {
         "Crear una vida con mas sumas que restas.\n\n"
         "Pero si me dejas, no habra preguntas, solo RESPUESTAS <3"
     ),
+
+    5: (
+        "Esta canción es un agradecimiento para ti.\n\n"
+        "Aprendi a dejar el pasado atras y te miré, avance al futuro, un bonito futuro TQM" 
+    ),
 }
 
 for dia in range(2, 26):
