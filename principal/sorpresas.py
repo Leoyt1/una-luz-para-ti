@@ -35,6 +35,13 @@ MENSAJES = {
         "Esta canción es un agradecimiento para ti.\n\n"
         "Aprendi a dejar el pasado atras y te miré, avance al futuro, un bonito futuro TQM" 
     ),
+
+    6: (
+        "Yo arriesgaria todo por ti.\n\n"
+        "It's crazy, but it's true.\n\n"
+        "There's nothing I won't do\n\n"
+        "I'd RISK IT ALL FOR YOU <3"
+    )
 }
 
 for dia in range(2, 26):
